@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\SuratKeluar;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 
 class SuratKeluarController extends Controller
@@ -30,6 +31,7 @@ class SuratKeluarController extends Controller
                 'perihal' => $perihal,
                 'tujuan' => $tujuan,
                 'keterangan' => $keterangan,
+                'progja' => $first->progja,
                 'id' => $first->id,
             ]);
         }
@@ -63,12 +65,15 @@ class SuratKeluarController extends Controller
             'file' => 'nullable|file|mimes:pdf,doc,docx|max:2048',
         ]);
 
+        unset($data['file']);
+
         if ($request->hasFile('file')) {
-            // simpan ke storage/app/public/surat_keluar
-            $data['file_path'] = $request->file('file')->store('surat_keluar', 'public');
+            $path = $this->uploadFile($request->file('file'), 'surat_keluar');
+            if ($path) {
+                $data['file_path'] = $path;
+            }
         }
 
-        // pastikan menyertakan user_id agar tidak melanggar NOT NULL constraint
         $data['user_id'] = auth()->id();
 
         SuratKeluar::create($data);
@@ -78,12 +83,10 @@ class SuratKeluarController extends Controller
 
     public function show(SuratKeluar $surat)
     {
-        // izinkan pemilik; bila punya flag admin di user, izinkan juga
-        if ($surat->user_id !== auth()->id() && ! (auth()->user()->is_admin ?? false)) {
+        if ($surat->user_id !== auth()->id() && !auth()->user()->isAdmin()) {
             abort(403, 'Anda tidak berhak melihat surat ini.');
         }
 
-        // view mengharapkan $suratKeluar
         return view('surat-keluar.show', ['suratKeluar' => $surat]);
     }
 
@@ -105,11 +108,16 @@ class SuratKeluarController extends Controller
             'file' => 'nullable|file|mimes:pdf,doc,docx|max:2048',
         ]);
 
+        unset($data['file']);
+
         if ($request->hasFile('file')) {
             if ($surat->file_path) {
-                Storage::disk('public')->delete($surat->file_path);
+                $this->deleteFile($surat->file_path);
             }
-            $data['file_path'] = $request->file('file')->store('surat_keluar', 'public');
+            $path = $this->uploadFile($request->file('file'), 'surat_keluar');
+            if ($path) {
+                $data['file_path'] = $path;
+            }
         }
 
         $surat->update($data);
@@ -120,9 +128,68 @@ class SuratKeluarController extends Controller
     public function destroy($id)
     {
         $suratKeluar = SuratKeluar::findOrFail($id);
+
+        if ($suratKeluar->file_path) {
+            $this->deleteFile($suratKeluar->file_path);
+        }
+
         $suratKeluar->delete();
 
         return redirect()->route('surat-keluar.index')
             ->with('success', 'Surat keluar berhasil dihapus.');
+    }
+
+    private function uploadFile($file, string $folder): ?string
+    {
+        try {
+            $path = $file->store($folder, 'supabase');
+            if ($path !== false) {
+                return $path;
+            }
+        } catch (\Throwable $e) {
+            // DEBUGGING: Tulis error asli ke file untuk dibaca agent
+            file_put_contents(public_path('supabase_debug.txt'), 'ERROR TANGGAL ' . now() . ': ' . get_class($e) . ' - ' . $e->getMessage() . "\n" . $e->getTraceAsString());
+            Log::warning('Supabase upload gagal, mencoba local disk: ' . $e->getMessage());
+        }
+
+        try {
+            $path = $file->store($folder, 'public');
+            if ($path !== false) {
+                return 'local:' . $path;
+            }
+        } catch (\Exception $e) {
+            Log::error('Local upload juga gagal: ' . $e->getMessage());
+        }
+
+        return null;
+    }
+
+    private function deleteFile(string $filePath): void
+    {
+        try {
+            if (str_starts_with($filePath, 'local:')) {
+                $realPath = substr($filePath, 6);
+                Storage::disk('public')->delete($realPath);
+            } else {
+                Storage::disk('supabase')->delete($filePath);
+            }
+        } catch (\Exception $e) {
+            Log::warning('Gagal hapus file: ' . $e->getMessage());
+        }
+    }
+
+    public static function getFileUrl(string $filePath): string
+    {
+        if (str_starts_with($filePath, 'local:')) {
+            $realPath = substr($filePath, 6);
+            return route('local.fallback', ['path' => $realPath]);
+        }
+
+        // Backward compatibility for old local files
+        if (Storage::disk('public')->exists($filePath)) {
+            return route('local.fallback', ['path' => $filePath]);
+        }
+
+        return Storage::disk('supabase')->url($filePath);
     }
 }

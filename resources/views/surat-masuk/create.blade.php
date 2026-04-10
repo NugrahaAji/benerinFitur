@@ -12,56 +12,64 @@
                     <form action="{{ route('surat-masuk.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
-                        <div class="mb-4">
-                            <label for="nomor" class="block text-sm font-medium text-white mb-2">Nomor Surat</label>
-                            <input type="text" name="nomor" id="nomor" value="{{ old('nomor') }}"
-                                class="bg-black w-full text-white rounded-md border-zinc-800 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('nomor') border-red-500 @enderror">
-                            @error('nomor')
-                                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                            @enderror
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label for="nomor" class="block text-sm font-medium text-white mb-2">Nomor Surat</label>
+                                <input type="text" name="nomor" id="nomor" value="{{ old('nomor') }}"
+                                    class="bg-black w-full text-white rounded-md border-zinc-800 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('nomor') border-red-500 @enderror">
+                                @error('nomor')
+                                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label for="pengirim" class="block text-sm font-medium text-white mb-2">Nama Pengirim</label>
+                                <input type="text" name="pengirim" id="pengirim" value="{{ old('pengirim') }}"
+                                    class="bg-black w-full text-white rounded-md border-zinc-800 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('pengirim') border-red-500 @enderror">
+                                @error('pengirim')
+                                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
                         </div>
 
-                        <div class="mb-4">
-                            <label for="nama" class="block text-sm font-medium text-white mb-2">Nama Pengirim</label>
-                            <input type="text" name="pengirim" id="pengirim" value="{{ old('pengirim') }}"
-                                class="bg-black w-full text-white rounded-md border-zinc-800 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('pengirim') border-red-500 @enderror">
-                            @error('pengirim')
-                                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                            @enderror
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label for="perihal" class="block text-sm font-medium text-white mb-2">Perihal</label>
+                                <input type="text" name="perihal" id="perihal" value="{{ old('perihal') }}"
+                                    class="bg-black w-full text-white rounded-md border-zinc-800 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('perihal') border-red-500 @enderror">
+                                @error('perihal')
+                                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label for="tujuan" class="block text-sm font-medium text-white mb-2">Tujuan</label>
+                                <input type="text" name="tujuan" id="tujuan" value="{{ old('tujuan') }}"
+                                    class="bg-black w-full text-white rounded-md border-zinc-800 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('tujuan') border-red-500 @enderror">
+                                @error('tujuan')
+                                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
                         </div>
 
-                        <div class="mb-4">
-                            <label for="nama" class="block text-sm font-medium text-white mb-2">Perihal</label>
-                            <input type="text" name="perihal" id="perihal" value="{{ old('perihal') }}"
-                                class="bg-black w-full text-white rounded-md border-zinc-800 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('perihal') border-red-500 @enderror">
-                            @error('perihal')
-                                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div class="mb-4">
-                            <label for="nama" class="block text-sm font-medium text-white mb-2">Tujuan</label>
-                            <input type="text" name="tujuan" id="tujuan" value="{{ old('tujuan') }}"
-                                class="bg-black w-full text-white rounded-md border-zinc-800 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('tujuan') border-red-500 @enderror">
-                            @error('tujuan')
-                                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div class="mb-4">
-                            <label for="nama" class="block text-sm font-medium text-white mb-2">Keterangan</label>
-                            <input type="text" name="keterangan" id="keterangan" value="{{ old('keterangan') }}"
-                                class="bg-black w-full text-white rounded-md border-zinc-800 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('keterangan') border-red-500 @enderror">
-                            @error('keterangan')
-                                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                            @enderror
-                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label for="keterangan" class="block text-sm font-medium text-white mb-2">Keterangan</label>
+                                <input type="text" name="keterangan" id="keterangan" value="{{ old('keterangan') }}"
+                                    class="bg-black w-full text-white rounded-md border-zinc-800 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('keterangan') border-red-500 @enderror">
+                                @error('keterangan')
+                                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
 
-                        <div class="mb-4">
-                            <label for="tanggal" class="block text-sm font-medium text-white mb-2">Tanggal</label>
-                            <input type="date" name="tanggal_masuk" id="tanggal_masuk" value="{{ old('tanggal_masuk') }}"
-                                class="bg-black w-full text-white rounded-md border-zinc-800 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('tanggal_masuk') border-red-500 @enderror">
-                            @error('tanggal_masuk')
-                                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                            @enderror
+                            <div>
+                                <label for="tanggal_masuk" class="block text-sm font-medium text-white mb-2">Tanggal Berkas</label>
+                                <input type="date" name="tanggal_masuk" id="tanggal_masuk" value="{{ old('tanggal_masuk') }}"
+                                    class="bg-black w-full text-white rounded-md border-zinc-800 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('tanggal_masuk') border-red-500 @enderror">
+                                @error('tanggal_masuk')
+                                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
                         </div>
 
                         <div class="mb-6">

@@ -129,16 +129,25 @@
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-gray-600">
-                                        @foreach($arusSurat as $item)
-                                            <tr class="hover:bg-zinc-800/50">
-                                                <td class="px-6 py-4 text-sm text-white max-w-[200px] truncate">{{$loop->iteration}}</td>
-                                                <td class="px-6 py-4 text-sm text-white max-w-[200px] truncate" title="{{ $item->nomor }}">{{ $item->nomor }}</td>
-                                                <td class="px-6 py-4 text-sm text-white whitespace-nowrap">{{ \Carbon\Carbon::parse($item->tanggal_surat)->format('d/m/Y') }}</td>
-                                                <td class="px-6 py-4 text-sm text-white whitespace-nowrap">{{ \Carbon\Carbon::parse($item->tanggal_keluar)->format('d/m/Y') }}</td>
-                                                <td class="px-6 py-4 text-sm text-white">{{ $item->perihal }}</td>
-                                                <td class="px-6 py-4 text-sm text-white max-w-[200px]">{{ $item->tujuan }}</td>
-                                                <td class="px-6 py-4 text-sm text-white max-w-[60px] truncate" title="{{ $item->keterangan }}">{{ $item->keterangan }}</td>
+                                        @php $no = 1; @endphp
+                                        @foreach($arusSurat->groupBy('progja') as $progja => $items)
+                                            <!-- Subheader Program Kerja -->
+                                            <tr class="bg-zinc-800/80 border-t border-b border-gray-600">
+                                                <td colspan="7" class="px-6 py-3 text-sm font-bold text-[#ffcc00] tracking-widest uppercase text-center">
+                                                    {{ $progja ?: 'Tanpa Program Kerja' }}
+                                                </td>
                                             </tr>
+                                            @foreach($items as $item)
+                                                <tr class="hover:bg-zinc-700/50">
+                                                    <td class="px-6 py-4 text-sm text-white max-w-[200px] truncate">{{ $no++ }}</td>
+                                                    <td class="px-6 py-4 text-sm text-white max-w-[200px] truncate" title="{{ $item->nomor }}">{{ $item->nomor }}</td>
+                                                    <td class="px-6 py-4 text-sm text-white whitespace-nowrap">{{ \Carbon\Carbon::parse($item->tanggal_surat)->format('d/m/Y') }}</td>
+                                                    <td class="px-6 py-4 text-sm text-white whitespace-nowrap">{{ \Carbon\Carbon::parse($item->tanggal_keluar)->format('d/m/Y') }}</td>
+                                                    <td class="px-6 py-4 text-sm text-white">{{ $item->perihal }}</td>
+                                                    <td class="px-6 py-4 text-sm text-white max-w-[200px]">{{ $item->tujuan }}</td>
+                                                    <td class="px-6 py-4 text-sm text-white max-w-[60px] truncate" title="{{ $item->keterangan }}">{{ $item->keterangan }}</td>
+                                                </tr>
+                                            @endforeach
                                         @endforeach
                                     </tbody>
                                 </table>

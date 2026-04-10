@@ -1,0 +1,22 @@
+Route::middleware(['auth'])->group(function () {
+    Route::resource('surat-masuk', SuratMasukController::class);
+    Route::get('surat-masuk/{id}/view-file', [SuratMasukController::class, 'viewFile'])
+        ->name('surat-masuk.view-file');
+    Route::get('surat-masuk/{id}/download', [SuratMasukController::class, 'download'])
+        ->name('surat-masuk.download');
+});
+
+
+// Filter hari ini
+$surat = SuratMasuk::whereDate('tanggal_masuk', today())->get();
+
+// Filter range
+$surat = SuratMasuk::whereBetween('tanggal_masuk', ['2024-01-01', '2024-01-31'])->get();
+
+// Filter bulan dan tahun
+$surat = SuratMasuk::whereMonth('tanggal_masuk', 12)
+                   ->whereYear('tanggal_masuk', 2024)->get();
+
+// Filter dengan pencarian
+$surat = SuratMasuk::where('pengirim', 'like', '%keyword%')
+                   ->whereDate('tanggal_masuk', today())->get();

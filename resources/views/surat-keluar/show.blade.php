@@ -46,9 +46,9 @@
                             <p class="mt-1 whitespace-pre-line">{{ $suratKeluar->keterangan ?? '-' }}</p>
                         </div>
 
-                        @if($suratKeluar->file_path)
+                        @if($suratKeluar->file_path && $suratKeluar->file_path !== '0')
                             @php
-                                $url = asset('storage/'.$suratKeluar->file_path);
+                                $url = \App\Http\Controllers\SuratKeluarController::getFileUrl($suratKeluar->file_path);
                                 $ext = strtolower(pathinfo($suratKeluar->file_path, PATHINFO_EXTENSION));
                                 $isImage = in_array($ext, ['jpg','jpeg','png','gif','webp']);
                                 $isPdf = $ext === 'pdf';

@@ -10,11 +10,15 @@ class UserManagementController extends Controller
 {
     public function index()
     {
+        $totalUsers = User::where('role', 'user')->count();
+        $verifiedUsers = User::where('role', 'user')->where('is_verified', true)->count();
+        $pendingUsers = User::where('role', 'user')->where('is_verified', false)->count();
+
         $users = User::where('role', 'user')
             ->orderBy('created_at', 'desc')
-            ->paginate(10);
+            ->get();
 
-        return view('admin.users.index', compact('users'));
+        return view('admin.users.index', compact('users', 'totalUsers', 'verifiedUsers', 'pendingUsers'));
     }
 
     public function pending()
@@ -81,4 +85,3 @@ class UserManagementController extends Controller
         return back()->with('success', 'User berhasil dihapus.');
     }
 }
-

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\testController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\SuratMasukController;
@@ -8,9 +9,11 @@ use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\Admin\UserVerificationController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get("/", function () {
+    return view("welcome");
+})->name("welcome");
+
+Route::get('/test', [testController::class, 'index'])->name('test');
 
 // Route untuk user yang belum terverifikasi
 Route::middleware(['auth'])->group(function () {
@@ -27,6 +30,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/users/{id}/reject', [UserManagementController::class, 'reject'])->name('users.reject');
     Route::post('/users/{id}/toggle', [UserManagementController::class, 'toggleStatus'])->name('users.toggle');
     Route::delete('/users/{id}', [UserManagementController::class, 'destroy'])->name('users.destroy');
+
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
 // Route yang memerlukan verifikasi
@@ -63,3 +70,11 @@ Route::middleware(['auth', 'verified.user'])->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+// Route untuk serve file local fallback (mengatasi error 403 pada Localhost / Symlink Windows)
+Route::get('/local-fallback/{path}', function ($path) {
+    if (!\Illuminate\Support\Facades\Storage::disk('public')->exists($path)) {
+        abort(404, 'File fallback tidak ditemukan.');
+    }
+    return response()->file(\Illuminate\Support\Facades\Storage::disk('public')->path($path));
+})->where('path', '.*')->name('local.fallback');

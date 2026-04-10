@@ -12,7 +12,7 @@ class AdminSeeder extends Seeder
     {
         User::create([
             'name' => 'Administrator',
-            'email' => 'admin@sipanda.com',
+            'email' => 'admin@arsikom.com',
             'password' => Hash::make('admin123'),
             'role' => 'admin',
             'is_verified' => true,
@@ -20,8 +20,8 @@ class AdminSeeder extends Seeder
         ]);
 
         echo "Admin user berhasil dibuat!\n";
-        echo "Email: admin@sipanda.com\n";
-        echo "Password: password\n";
+        echo "Email: admin@arsikom.com\n";
+        echo "Password: admin123\n";
         echo "PENTING: Segera ganti password setelah login!\n";
     }
 }

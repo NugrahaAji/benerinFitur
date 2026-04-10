@@ -21,29 +21,29 @@
             <div class="bg-zinc-900 overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6">
                     @if($suratMasuks->count() > 0)
-                        <div class="overflow-x-auto">
-                            <table class="min-w-full divide-y divide-gray-600 rounded-lg">
+                        <div class="overflow-x-auto rounded-lg shadow ring-1 ring-black ring-opacity-5">
+                            <table class="min-w-full divide-y divide-gray-700">
                                 <thead class="bg-zinc-800">
                                     <tr>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider max-w-[200px]">Nomor Surat</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Pengirim</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Tanggal</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Perihal</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Tujuan</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">keterangan</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Aksi</th>
+                                        <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider max-w-[200px]">Nomor Surat</th>
+                                        <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Pengirim</th>
+                                        <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Tanggal</th>
+                                        <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Perihal</th>
+                                        <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Tujuan</th>
+                                        <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Keterangan</th>
+                                        <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody class="bg-zinc-900 divide-y divide-gray-600">
                                     @foreach($suratMasuks as $surat)
                                         <tr>
-                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-white max-w-[200px] truncate" title="{{ $surat->nomor }}">{{ $surat->nomor }}</td>
-                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-white">{{ $surat->pengirim }}</td>
-                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-white">{{ $surat->tanggal_masuk->format('d/m/Y') }}</td>
-                                            <td class="px-6 py-4 text-sm text-white">{{ ($surat->perihal) }}</td>
-                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-white">{{ $surat->tujuan }}</td>
-                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-white">{{ $surat->keterangan }}</td>
-                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2 flex items-center gap-4">
+                                            <td class="px-4 md:px-6 py-4 whitespace-nowrap text-sm text-white max-w-[150px] md:max-w-[200px] truncate" title="{{ $surat->nomor }}">{{ $surat->nomor }}</td>
+                                            <td class="px-4 md:px-6 py-4 whitespace-nowrap text-sm text-white">{{ $surat->pengirim }}</td>
+                                            <td class="px-4 md:px-6 py-4 whitespace-nowrap text-sm text-white">{{ $surat->tanggal_masuk->format('d/m/Y') }}</td>
+                                            <td class="px-4 md:px-6 py-4 text-sm text-white">{{ $surat->perihal }}</td>
+                                            <td class="px-4 md:px-6 py-4 whitespace-nowrap text-sm text-white">{{ $surat->tujuan }}</td>
+                                            <td class="px-4 md:px-6 py-4 whitespace-nowrap text-sm text-white">{{ $surat->keterangan }}</td>
+                                            <td class="px-4 md:px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2 flex items-center gap-4">
                                                 <a href="{{ route('surat-masuk.show', $surat) }}" class="text-blue-600 hover:text-blue-900"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.275 15.296C2.425 14.192 2 13.639 2 12c0-1.64.425-2.191 1.275-3.296C4.972 6.5 7.818 4 12 4s7.028 2.5 8.725 4.704C21.575 9.81 22 10.361 22 12c0 1.64-.425 2.191-1.275 3.296C19.028 17.5 16.182 20 12 20s-7.028-2.5-8.725-4.704Z"/><path d="M15 12a3 3 0 1 1-6 0a3 3 0 0 1 6 0Z"/></g></svg></a>
                                                 <a href="{{ route('surat-masuk.edit', $surat) }}" class="text-yellow-600 hover:text-yellow-900"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m5 16l-1 4l4-1L19.586 7.414a2 2 0 0 0 0-2.828l-.172-.172a2 2 0 0 0-2.828 0zM15 6l3 3m-5 11h8"/></svg></a>
                                                 <form action="{{ route('surat-masuk.destroy', $surat) }}" method="POST" class="inline">

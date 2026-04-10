@@ -34,7 +34,7 @@
                             </div>
                             <div class="ml-4">
                                 <p class="text-sm font-medium text-gray-400">Total User</p>
-                                <p class="text-2xl font-semibold text-white">-</p>
+                                <p class="text-2xl font-semibold text-white">{{ $totalUsers ?? 0 }}</p>
                             </div>
                         </div>
                     </div>
@@ -51,7 +51,7 @@
                             </div>
                             <div class="ml-4">
                                 <p class="text-sm font-medium text-gray-400">User Terverifikasi</p>
-                                <p class="text-2xl font-semibold text-white">-</p>
+                                <p class="text-2xl font-semibold text-white">{{ $verifiedUsers ?? 0 }}</p>
                             </div>
                         </div>
                     </div>
@@ -68,7 +68,7 @@
                             </div>
                             <div class="ml-4">
                                 <p class="text-sm font-medium text-gray-400">User Pending</p>
-                                <p class="text-2xl font-semibold text-white">-</p>
+                                <p class="text-2xl font-semibold text-white">{{ $pendingUsers ?? 0 }}</p>
                             </div>
                         </div>
                     </div>
@@ -111,28 +111,28 @@
                     <div class="p-6">
                         @if($users->count() > 0)
                             <div class="overflow-x-auto">
-                                <table class="min-w-full divide-y divide-gray-600">
+                                <table class="min-w-full divide-y divide-gray-700">
                                     <thead class="bg-zinc-800">
                                         <tr>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase">Nama</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase">Email</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase">Role</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase">Status</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase">Terdaftar</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase">Aksi</th>
+                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase">Nama</th>
+                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase">Email</th>
+                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase">Role</th>
+                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase">Status</th>
+                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase">Terdaftar</th>
+                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase">Aksi</th>
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-gray-600">
                                         @foreach($users as $user)
                                             <tr class="hover:bg-zinc-800/50">
-                                                <td class="px-6 py-4 text-sm text-white">{{ $user->name }}</td>
-                                                <td class="px-6 py-4 text-sm text-white">{{ $user->email }}</td>
-                                                <td class="px-6 py-4 text-sm">
+                                                <td class="px-4 md:px-6 py-4 text-sm text-white">{{ $user->name }}</td>
+                                                <td class="px-4 md:px-6 py-4 text-sm text-white">{{ $user->email }}</td>
+                                                <td class="px-4 md:px-6 py-4 text-sm">
                                                     <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-500/20 text-blue-400">
                                                         {{ ucfirst($user->role) }}
                                                     </span>
                                                 </td>
-                                                <td class="px-6 py-4 text-sm">
+                                                <td class="px-4 md:px-6 py-4 text-sm">
                                                     @if($user->is_verified)
                                                         <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-500/20 text-green-400">
                                                             Terverifikasi
@@ -143,10 +143,10 @@
                                                         </span>
                                                     @endif
                                                 </td>
-                                                <td class="px-6 py-4 text-sm text-white whitespace-nowrap">
+                                                <td class="px-4 md:px-6 py-4 text-sm text-white whitespace-nowrap">
                                                     {{ $user->created_at->format('d/m/Y') }}
                                                 </td>
-                                                <td class="px-6 py-4 text-sm">
+                                                <td class="px-4 md:px-6 py-4 text-sm">
                                                     <div class="flex items-center gap-3">
                                                         @if(!$user->is_verified && $user->role !== 'admin')
                                                             <form action="{{ route('admin.users.verify', $user->id) }}" method="POST" class="inline">
@@ -201,30 +201,30 @@
 
                         @if($verifiedUsersList->count() > 0)
                             <div class="overflow-x-auto">
-                                <table class="min-w-full divide-y divide-gray-600">
+                                <table class="min-w-full divide-y divide-gray-700">
                                     <thead class="bg-zinc-800">
                                         <tr>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase">Nama</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase">Email</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase">Role</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase">Diverifikasi</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase">Aksi</th>
+                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase">Nama</th>
+                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase">Email</th>
+                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase">Role</th>
+                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase">Diverifikasi</th>
+                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase">Aksi</th>
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-gray-600">
                                         @foreach($verifiedUsersList as $user)
                                             <tr class="hover:bg-zinc-800/50">
-                                                <td class="px-6 py-4 text-sm text-white">{{ $user->name }}</td>
-                                                <td class="px-6 py-4 text-sm text-white">{{ $user->email }}</td>
-                                                <td class="px-6 py-4 text-sm">
+                                                <td class="px-4 md:px-6 py-4 text-sm text-white">{{ $user->name }}</td>
+                                                <td class="px-4 md:px-6 py-4 text-sm text-white">{{ $user->email }}</td>
+                                                <td class="px-4 md:px-6 py-4 text-sm">
                                                     <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-500/20 text-blue-400">
                                                         {{ ucfirst($user->role) }}
                                                     </span>
                                                 </td>
-                                                <td class="px-6 py-4 text-sm text-white whitespace-nowrap">
+                                                <td class="px-4 md:px-6 py-4 text-sm text-white whitespace-nowrap">
                                                     {{ $user->verified_at ? $user->verified_at->format('d/m/Y H:i') : '-' }}
                                                 </td>
-                                                <td class="px-6 py-4 text-sm">
+                                                <td class="px-4 md:px-6 py-4 text-sm">
                                                     @if($user->role !== 'admin')
                                                         <form action="{{ route('admin.users.toggle', $user->id) }}" method="POST" class="inline">
                                                             @csrf
@@ -260,30 +260,30 @@
 
                         @if($pendingUsersList->count() > 0)
                             <div class="overflow-x-auto">
-                                <table class="min-w-full divide-y divide-gray-600">
+                                <table class="min-w-full divide-y divide-gray-700">
                                     <thead class="bg-zinc-800">
                                         <tr>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase">Nama</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase">Email</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase">Role</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase">Terdaftar</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase">Aksi</th>
+                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase">Nama</th>
+                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase">Email</th>
+                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase">Role</th>
+                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase">Terdaftar</th>
+                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase">Aksi</th>
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-gray-600">
                                         @foreach($pendingUsersList as $user)
                                             <tr class="hover:bg-zinc-800/50">
-                                                <td class="px-6 py-4 text-sm text-white">{{ $user->name }}</td>
-                                                <td class="px-6 py-4 text-sm text-white">{{ $user->email }}</td>
-                                                <td class="px-6 py-4 text-sm">
+                                                <td class="px-4 md:px-6 py-4 text-sm text-white">{{ $user->name }}</td>
+                                                <td class="px-4 md:px-6 py-4 text-sm text-white">{{ $user->email }}</td>
+                                                <td class="px-4 md:px-6 py-4 text-sm">
                                                     <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-500/20 text-blue-400">
                                                         {{ ucfirst($user->role) }}
                                                     </span>
                                                 </td>
-                                                <td class="px-6 py-4 text-sm text-white whitespace-nowrap">
+                                                <td class="px-4 md:px-6 py-4 text-sm text-white whitespace-nowrap">
                                                     {{ $user->created_at->format('d/m/Y H:i') }}
                                                 </td>
-                                                <td class="px-6 py-4 text-sm">
+                                                <td class="px-4 md:px-6 py-4 text-sm">
                                                     <div class="flex items-center gap-3">
                                                         <form action="{{ route('admin.users.verify', $user->id) }}" method="POST" class="inline">
                                                             @csrf

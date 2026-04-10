@@ -64,17 +64,17 @@
                     <p class="text-sm text-white/80 mb-4">Daftar surat yang sudah diarsipkan</p>
 
                     @if($arsipList->count() > 0)
-                        <div class="overflow-x-auto">
-                            <table class="min-w-full divide-y divide-gray-600 rounded-lg">
+                        <div class="overflow-x-auto rounded-lg shadow ring-1 ring-black ring-opacity-5">
+                            <table class="min-w-full divide-y divide-gray-700">
                                 <thead class="bg-zinc-800">
                                     <tr>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Nomor</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Jenis Surat</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Tanggal</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Perihal</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Tujuan</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Keterangan</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Aksi</th>
+                                        <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Nomor</th>
+                                        <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Jenis Surat</th>
+                                        <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Tanggal</th>
+                                        <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Perihal</th>
+                                        <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Tujuan</th>
+                                        <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Keterangan</th>
+                                        <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Aksi</th>
                                     </tr>
                                 </thead>
 
@@ -122,9 +122,11 @@
                                             <!-- Aksi -->
                                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                                                 @if(isset($arsip->file_path) && $arsip->file_path)
-                                                    <a href="{{ Storage::url($arsip->file_path) }}" target="_blank" class="text-blue-600 hover:text-blue-900">
-                                                        Lihat File
-                                                    </a>
+                                                    @php
+                                                        $fileUrl = \App\Http\Controllers\SuratMasukController::getFileUrl($arsip->file_path);
+                                                    @endphp
+                                                    <a href="{{ $fileUrl }}" target="_blank" class="text-blue-600 ">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.275 15.296C2.425 14.192 2 13.639 2 12c0-1.64.425-2.191 1.275-3.296C4.972 6.5 7.818 4 12 4s7.028 2.5 8.725 4.704C21.575 9.81 22 10.361 22 12c0 1.64-.425 2.191-1.275 3.296C19.028 17.5 16.182 20 12 20s-7.028-2.5-8.725-4.704Z"/><path d="M15 12a3 3 0 1 1-6 0a3 3 0 0 1 6 0Z"/></g></svg></a>
                                                 @else
                                                     <span class="text-gray-400">Tidak ada file</span>
                                                 @endif
